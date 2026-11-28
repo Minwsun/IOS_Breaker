@@ -1,2 +1,0 @@
-# Vendored build artifacts are byte-exact copies; keep their line endings.
-vendor/** -text
