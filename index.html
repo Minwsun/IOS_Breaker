@@ -7,12 +7,8 @@
     <meta name="description" content="Hướng dẫn Unlock App Premium trên iPhone bằng ShadowRocket với link Config và Module.">
     <meta name="theme-color" content="#2563eb">
     <link rel="icon" type="image/png" href="./assets/img/shadowrocket.webp"/>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="https://unpkg.com/feather-icons"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="./vendor/tailwind/tailwind-3.4.16.js"></script>
+    <script src="./vendor/feather-icons/feather-4.29.2.min.js"></script>
     <style>
         .copy-btn:hover {
             transform: scale(1.05);
@@ -53,7 +49,7 @@
     </div>
     
     <div class="relative z-10 max-w-md mx-auto px-4 py-16">
-        <div class="bg-white rounded-2xl p-8 shadow-xl border border-gray-200" data-aos="fade-up">
+        <div class="bg-white rounded-2xl p-8 shadow-xl border border-gray-200">
             <div class="text-center mb-8">
                 <div class="mx-auto mb-3 w-12 h-12 rounded-xl flex items-center justify-center" style="background-color: var(--all-in-app)">
                     <span class="text-2xl">🚀</span>
@@ -196,7 +192,7 @@
                             </div>
                         </li>
                         <li class="text-gray-700">
-                            Nhấn vào biểu tượng chữ <i class="fas fa-info-circle text-blue-600"></i> màu xanh cạnh cấu hình <span class="font-semibold text-blue-600">"All_In_One.conf"</span> → vào mục <span class="font-semibold text-blue-600">Giải mã HTTPS</span> và bật <span class="font-semibold">Giải mã HTTPS</span> lên.
+                            Nhấn vào biểu tượng chữ <i data-feather="info" class="text-blue-600"></i> màu xanh cạnh cấu hình <span class="font-semibold text-blue-600">"All_In_One.conf"</span> → vào mục <span class="font-semibold text-blue-600">Giải mã HTTPS</span> và bật <span class="font-semibold">Giải mã HTTPS</span> lên.
                             <div class="mt-2 w-full rounded-lg border border-dashed border-blue-300 bg-blue-50/40 flex items-center justify-center text-xs text-gray-500">
                                 <!-- Chèn ảnh hướng dẫn bước 4 (./assets/steps/step4.jpg) -->
                                 <button type="button" class="block w-full" onclick="openImageModalAt(4)">
@@ -521,9 +517,8 @@
     </div>
 
     <script>
-        // Initialize AOS and Feather Icons
-        AOS.init();
-        feather.replace();
+        // Initialize Feather Icons
+        if (window.feather) feather.replace();
 
         // Copy to clipboard function
         function copyToClipboard(text) {
